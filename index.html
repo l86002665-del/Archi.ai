@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14283d">
+<title>ArchiAI - Design Your Dream Home</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f5f8;
+  color: #172b40;
+}
+
+header {
+  background: #14283d;
+  color: white;
+  padding: 25px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+header p { color: #c4d5e8; }
+
+main {
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 16px;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 15px #0000000c;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 14px 0 7px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd4df;
+  border-radius: 9px;
+  font-size: 16px;
+  background: white;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #1769aa;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+button:hover { background: #105487; }
+
+#result {
+  display: none;
+  line-height: 1.7;
+}
+
+.note {
+  color: #68788b;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #68788b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ArchiAI</h1>
+  <p>Imagine. Design. Create.</p>
+</header>
+
+<main>
+
+<section class="card">
+  <h2>Design Your Dream Home</h2>
+  <p>Tell us what your dream home should look like.</p>
+
+  <label for="length">Plot length (feet)</label>
+  <input id="length" type="number" min="10"
+         placeholder="Example: 50">
+
+  <label for="width">Plot width (feet)</label>
+  <input id="width" type="number" min="10"
+         placeholder="Example: 30">
+
+  <label for="bedrooms">Number of bedrooms</label>
+  <select id="bedrooms">
+    <option value="2">2 bedrooms</option>
+    <option value="3">3 bedrooms</option>
+    <option value="4">4 bedrooms</option>
+    <option value="5">5 bedrooms</option>
+  </select>
+
+  <label for="floors">Number of floors</label>
+  <select id="floors">
+    <option value="1">1 floor</option>
+    <option value="2">2 floors</option>
+    <option value="3">3 floors</option>
+  </select>
+
+  <label for="style">Architecture style</label>
+  <select id="style">
+    <option>Modern</option>
+    <option>Minimalist</option>
+    <option>Traditional Indian</option>
+    <option>Luxury Contemporary</option>
+    <option>Punjabi Inspired</option>
+  </select>
+
+  <label for="parking">Parking requirement</label>
+  <select id="parking">
+    <option>Yes</option>
+    <option>No</option>
+  </select>
+
+  <button onclick="generateDesign()">
+    Generate My Design Idea
+  </button>
+</section>
+
+<section class="card" id="result">
+  <h2>Your Home Design Brief</h2>
+  <div id="output"></div>
+  <p class="note">
+    This is an initial design brief, not a construction-ready
+    architectural plan.
+  </p>
+  <button onclick="copyDesign()">Copy Design Brief</button>
+</section>
+
+</main>
+
+<footer>
+  ArchiAI © 2026 | Design your imagination
+</footer>
+
+<script>
+function generateDesign() {
+  const length = Number(document.getElementById("length").value);
+  const width = Number(document.getElementById("width").value);
+
+  if (!Number.isFinite(length) ||
+      !Number.isFinite(width) ||
+      length < 10 || width < 10) {
+    alert("Please enter valid plot dimensions.");
+    return;
+  }
+
+  const bedrooms = document.getElementById("bedrooms").value;
+  const floors = document.getElementById("floors").value;
+  const style = document.getElementById("style").value;
+  const parking = document.getElementById("parking").value;
+
+  const area = length * width;
+
+  const brief = `
+ARCHIAI - HOME DESIGN CONCEPT
+
+Plot dimensions: ${length} x ${width} feet
+Plot area: ${area.toLocaleString()} square feet
+Bedrooms requested: ${bedrooms}
+Floors requested: ${floors}
+Architecture style: ${style}
+Parking: ${parking}
+
+DESIGN DIRECTION
+
+Create a ${style.toLowerCase()} home concept
+with ${bedrooms} bedrooms across ${floors} floor(s).
+
+Consider:
+- Functional room arrangements
+- Natural lighting and ventilation
+- Comfortable circulation
+- Appropriate storage
+- ${parking === "Yes" ? "Vehicle parking" : "Garden or open space"}
+
+NEXT STEP
+
+Have a qualified architect review the requirements,
+site conditions, local regulations and structural design.
+`;
+
+  document.getElementById("output").textContent = brief;
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("result").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function copyDesign() {
+  const text = document.getElementById("output").textContent;
+
+  navigator.clipboard.writeText(text)
+    .then(() => alert("Design brief copied!"))
+    .catch(() => alert("Please select and copy the text manually."));
+}
+</script>
+
+</body>
+</html>
