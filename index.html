@@ -93,6 +93,90 @@ footer {
 </style>
 </head>
 
+
+<div class="card">
+  <h2>Generate Your Dream Home</h2>
+
+  <label>House style</label>
+  <select id="houseStyle">
+    <option>Modern</option>
+    <option>Luxury</option>
+    <option>Traditional Punjabi</option>
+    <option>Minimalist</option>
+    <option>Contemporary</option>
+  </select>
+
+  <label>Number of floors</label>
+  <select id="floors">
+    <option>1 floor</option>
+    <option>2 floors</option>
+    <option>3 floors</option>
+  </select>
+
+  <button id="generateBtn" onclick="generateHouse()">
+    Generate AI Design
+  </button>
+
+  <p id="status"></p>
+  <img id="resultImage"
+       style="width:100%;display:none;border-radius:12px;"
+       alt="Generated house design">
+</div>
+
+<script>
+async function generateHouse() {
+  const length = document.getElementById("length").value;
+  const width = document.getElementById("width").value;
+  const style = document.getElementById("houseStyle").value;
+  const floors = document.getElementById("floors").value;
+
+  const status = document.getElementById("status");
+  const button = document.getElementById("generateBtn");
+  const image = document.getElementById("resultImage");
+
+  if (!length || !width || length <= 0 || width <= 0) {
+    status.textContent = "Please enter valid plot dimensions.";
+    return;
+  }
+
+  const prompt =
+    `Create a ${style} house design on a plot of ${length} feet by ${width} feet, ${floors}, beautiful exterior, realistic architecture.`;
+
+  status.textContent = "Generating your house design...";
+  button.disabled = true;
+  image.style.display = "none";
+
+  try {
+    const response = await fetch(
+      "https://archiai-api.l86002665.workers.dev"
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ prompt })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Generation failed");
+    }
+
+    image.src = data.image;
+    image.style.display = "block";
+    status.textContent = "Your design is ready!";
+
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
 <body>
 
 <header>
