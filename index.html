@@ -213,5 +213,30 @@ document.getElementById('copyBrief').addEventListener('click',async()=>{
 });
 buildHouse();
 </script>
+<section style="padding:20px;background:#fff;color:#172b40">
+  <h2>🏡 ArchiAI Image Generator</h2>
+  <label>Plot length (feet)</label>
+  <input id="aiLength" type="number" value="40">
+  <label>Plot width (feet)</label>
+  <input id="aiWidth" type="number" value="30">
+  <label>Bedrooms</label>
+  <input id="aiBedrooms" type="number" value="3">
+  <label>Floors</label>
+  <input id="aiFloors" type="number" value="2">
+  <label>House style</label>
+  <select id="aiStyle">
+    <option>Modern</option>
+    <option>Traditional</option>
+    <option>Minimalist</option>
+    <option>Luxury</option>
+    <option>Contemporary</option>
+    <option>Farmhouse</option>
+  </select>
+  <label>Extra preferences</label>
+  <textarea id="aiDescription" placeholder="Describe your dream house"></textarea>
+  <button id="aiGenerate">Generate House Image</button>
+  <p id="aiStatus"></p>
+  <img id="aiResult" style="width:100%;display:none">
+</section>
 </body>
 </html>
