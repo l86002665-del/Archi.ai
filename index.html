@@ -274,5 +274,61 @@ document.getElementById("aiGenerate").addEventListener("click", async () => {
   }
 });
 </script>
+
+<script>
+const API_URL =
+  "https://archiai-api.l86002665.workers.dev/generate";
+
+document.getElementById("aiGenerate").addEventListener("click", async () => {
+  const status = document.getElementById("aiStatus");
+  const result = document.getElementById("aiResult");
+  const button = document.getElementById("aiGenerate");
+
+  const length = Number(document.getElementById("aiLength").value);
+  const width = Number(document.getElementById("aiWidth").value);
+  const bedrooms = Number(document.getElementById("aiBedrooms").value);
+  const floors = Number(document.getElementById("aiFloors").value);
+  const style = document.getElementById("aiStyle").value;
+  const description =
+    document.getElementById("aiDescription").value;
+
+  status.textContent = "Generating your house image. Please wait...";
+  result.style.display = "none";
+  button.disabled = true;
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        length,
+        width,
+        bedrooms,
+        floors,
+        style,
+        description
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.image) {
+      throw new Error(data.error || "Image generation failed.");
+    }
+
+    result.src = "data:image/png;base64," + data.image;
+    result.style.display = "block";
+
+    status.textContent = "Your ArchiAI house image is ready!";
+
+  } catch (error) {
+    status.textContent = "Error: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
 </body>
 </html>
