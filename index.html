@@ -238,5 +238,41 @@ buildHouse();
   <p id="aiStatus"></p>
   <img id="aiResult" style="width:100%;display:none">
 </section>
+<script>
+const API_URL = "https://archiai-api.186002665.workers.dev/generate";
+
+document.getElementById("aiGenerate").addEventListener("click", async () => {
+  const status = document.getElementById("aiStatus");
+  const result = document.getElementById("aiResult");
+
+  status.textContent = "Generating your house image...";
+  result.style.display = "none";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        length: Number(document.getElementById("aiLength").value),
+        width: Number(document.getElementById("aiWidth").value),
+        bedrooms: Number(document.getElementById("aiBedrooms").value),
+        floors: Number(document.getElementById("aiFloors").value),
+        style: document.getElementById("aiStyle").value,
+        description: document.getElementById("aiDescription").value
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.error || "Generation failed");
+
+    result.src = "data:image/png;base64," + data.image;
+    result.style.display = "block";
+    status.textContent = "Your house image is ready!";
+  } catch (error) {
+    status.textContent = "Error: " + error.message;
+  }
+});
+</script>
 </body>
 </html>
